@@ -1,0 +1,44 @@
+【HTML】
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>CSSセレクタ優先度</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1>CSS セレクタ優先度デモ</h1>
+
+    <section>
+        <h2>1) タグ指定 vs クラス指定</h2>
+        <p class="by-class">タグ指定とクラス指定ではクラス指定が優先されます。</p>
+    </section>
+
+    <section>
+        <h2>2)クラス指定 vs ID指定</h2>
+        <p id="by-id" class="by-class">クラス指定とID指定ではID指定が優先されます。</p>
+    </section>
+
+    <section>
+        <h2>3)style属性(最優先)</h2>
+        <p class="by-class" style="color: gray;">style属性がタグに書かれている場合は最優先されます。</p>
+    </section>
+
+    <section class="parent">
+        <h2>4) 親要素の指定(継承)</h2>
+        <div>子要素は親要素のスタイルを引き継ぎます。</div>
+    </section>
+
+    <section class="parent">
+        <h2>5) 親より子の指定が強い</h2>
+        <div class="child">ただし、子要素に対するスタイル指定は親要素よりも強くなります。</div>
+    </section>
+
+    <section class="parent">
+        <h2>6) 親のクラスより子要素のタグ指定が強い</h2>
+        <p>子要素の指定は常に親要素のクラス指定よりも優先されます。したがって、親要素がクラス指定、子要素がタグ指定であったとしても、子要素のスタイルが適用されます。</p>
+    </section>
+
+</body>
+</html>
